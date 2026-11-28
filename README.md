@@ -1,6 +1,6 @@
 # Wanderlust Explorer
 
-Aplicación académica interactiva de experiencias de viaje, construida con Next.js App Router, React, TypeScript y Tailwind CSS. En esta etapa preparamos el modelo de datos y las decisiones de diseño; las páginas y funcionalidades se implementarán posteriormente.
+Aplicación académica interactiva de experiencias de viaje, construida con Next.js App Router, React, TypeScript y Tailwind CSS. Incluye cinco páginas, exploración con filtros sincronizados en la URL y favoritos compartidos entre rutas.
 
 ## Design References
 
@@ -19,7 +19,7 @@ Una identidad editorial y aventurera propia: azul noche para títulos y navegaci
 - `src/types/experience.ts` define `ExperienceCategory` (`Adventure`, `Culture`, `Food`, `Wellness`, `Nature`) e interfaz `Experience`.
 - `src/data/experiences.ts` exporta 100 experiencias locales, sin dependencia de API o backend. Las imágenes son placeholders remotos reutilizables por categoría.
 
-## Rutas previstas
+## Rutas
 
 - `/` — inicio y acceso al descubrimiento.
 - `/experiences` — exploración, búsqueda y resultados filtrables.
@@ -27,17 +27,17 @@ Una identidad editorial y aventurera propia: azul noche para títulos y navegaci
 - `/favorites` — experiencias guardadas por la persona usuaria.
 - `/profile` — perfil y preferencias.
 
-## Arquitectura de componentes prevista
+## Arquitectura de componentes
 
 - `Navbar`: navegación global y acceso a favoritos y perfil.
 - `SearchBar`: búsqueda por título.
 - `FilterBar`: filtros combinables por categoría y destino.
 - `ExperienceCard`: resumen reutilizable con imagen, destino, valoración y precio.
-- Un custom hook reutilizable centralizará el filtrado; los componentes de presentación mantendrán responsabilidades acotadas.
+- El custom hook `useExperiences` centraliza el filtrado combinado; los componentes de presentación mantienen responsabilidades acotadas.
 
-## Estado y filtrado previstos
+## Estado y filtrado
 
-Los filtros se reflejarán en query parameters y se leerán con `useSearchParams`, de modo que los resultados puedan compartirse y restaurarse al navegar. La búsqueda usará una expresión regular case-insensitive después de escapar los caracteres especiales introducidos por el usuario; categoría y destino se aplicarán de forma combinable. Los favoritos se mantendrán con `useState` en un nivel superior y se compartirán entre rutas usando herramientas nativas de React (por ejemplo, Context), sin Redux ni Zustand. Los efectos futuros usarán dependencias explícitas y correctas. Estas funcionalidades y las cinco páginas todavía no están implementadas.
+Los filtros se reflejan en los query parameters `search`, `category` y `destination`, y se leen con `useSearchParams`, de modo que los resultados puedan compartirse y restaurarse al navegar. La búsqueda utiliza una expresión regular case-insensitive después de escapar los caracteres especiales introducidos por la persona usuaria; categoría y destino se aplican mediante una intersección. Los favoritos se mantienen con `useState` en un proveedor React compartido entre rutas, sin Redux, Zustand ni persistencia local.
 
 ## Desarrollo
 

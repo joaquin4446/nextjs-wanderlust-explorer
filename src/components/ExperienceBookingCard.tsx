@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Experience } from "@/types/experience";
 
 interface ExperienceBookingCardProps {
@@ -9,6 +9,17 @@ interface ExperienceBookingCardProps {
 
 export function ExperienceBookingCard({ experience }: ExperienceBookingCardProps) {
   const [showConfirmation, setShowConfirmation] = useState(false);
+
+  useEffect(() => {
+    if (!showConfirmation) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setShowConfirmation(false);
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [showConfirmation]);
 
   return (
     <aside className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_18px_50px_-36px_rgba(16,43,58,0.5)] sm:p-7 lg:sticky lg:top-6">
